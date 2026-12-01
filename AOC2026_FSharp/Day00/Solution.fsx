@@ -5,6 +5,7 @@
 open System.IO
 open Swensen.Unquote
 
+
 /// Get data from the `..\data` directory and store it in a list of string
 let getData (fileName: string) =
     File.ReadAllLines $"""{__SOURCE_DIRECTORY__}\..\Data\{fileName}"""
@@ -26,6 +27,7 @@ let parseExample (input: string list) =
 
 
 let tData = parseExample testData
+
 let pData = parseExample prodData
 
 
