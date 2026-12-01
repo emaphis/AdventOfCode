@@ -37,22 +37,26 @@ let testData = getData "test01.txt"
 
 // Part 1
 
-/// 
-type DialPt1 = {
-    pointer : int
-    hits : int
-}
-
-/// Modulo 100 function that wraps negative numbers to positive
+// Modulo 100 function that wraps negative numbers to positive
 let mod100 n =
     let res = n % 100
-    res + (if res < 0 then 100 else 0)
+    if res < 0 then res + 100 else res
 
-let calc dir count  acc  =
-    match dir with
-    | 'L' -> acc - count
-    | 'R' -> acc + count
-    | _ -> acc
+type Instr = {
+    dir : int
+    clicks : int
+}
+
+/// Dial state for Part 1
+type DialPt1(pointer: int, hits: int) =
+    member this.Rotate(instr: Instr) =
+        let newPointer = mod100 (pointer + (instr.dir * instr.clicks))
+        let newHits = hits + (if newPointer = 0 then 1 else 0)
+        DialPt1(newPointer, newHits)
+
+
+
+
 
 /// Starting point of count 
 let start = 50
